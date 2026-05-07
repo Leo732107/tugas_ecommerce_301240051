@@ -1,0 +1,43 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<div class="row">
+
+<div class="col-md-6">
+
+<img src="{{ url_for('static',
+filename='uploads/' + product.gambar) }}"
+class="img-fluid rounded">
+
+</div>
+
+<div class="col-md-6">
+
+<h1>{{ product.nama }}</h1>
+
+<h2>Rp {{ product.harga }}</h2>
+
+<p>{{ product.deskripsi }}</p>
+
+<p>Stok : {{ product.stok }}</p>
+
+<a href="/add_to_cart/{{ product.id }}"
+class="btn btn-custom w-100 mb-2">
+
++ Tambah ke Keranjang
+
+</a>
+
+<a href="/checkout"
+class="btn btn-outline-light w-100">
+
+Checkout Sekarang
+
+</a>
+
+</div>
+
+</div>
+
+{% endblock %}
